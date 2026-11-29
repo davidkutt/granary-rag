@@ -239,7 +239,7 @@ importers:
       '@electric-sql/pglite':
         specifier: ^0.5.15
         version: 0.5.15
-      '@grove/contracts':
+      '@granary/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
       '@nestjs/cli':
@@ -342,7 +342,7 @@ importers:
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.14.0(supports-color@10.2.2))
-      '@grove/contracts':
+      '@granary/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
       angular-eslint:

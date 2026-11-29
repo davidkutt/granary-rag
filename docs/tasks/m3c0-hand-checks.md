@@ -43,7 +43,7 @@ tokens. The only code change is `mem_limit` per Compose service.
 ### 2. Claude Code and VS Code log in to `/mcp`
 
 1. Add the server as in startup.md. Keycloak needs internet for this login.
-2. David runs `/mcp` → `grove-kb` → *Authenticate*, logs in and consents.
+2. David runs `/mcp` → `granary-kb` → *Authenticate*, logs in and consents.
 3. Call `search_knowledge_base` with a question the corpus can answer. Record the question, the number
    of hits and the first source.
 4. David repeats the login in VS Code (startup.md). Tick the box only when both clients returned hits.
@@ -61,7 +61,7 @@ tokens. The only code change is `mem_limit` per Compose service.
    (`POST /api/admin/sources/sync`). Report added, updated, deleted and skipped; for notes the secret
    guard skipped, the path and the reason only.
 5. The edit check, with a note of your own so David's notes stay untouched:
-   - create `grove-hand-check.md` in `NOTES_DIR` with one sentence that occurs nowhere else, sync, and
+   - create `granary-hand-check.md` in `NOTES_DIR` with one sentence that occurs nowhere else, sync, and
      search for it from Claude Code; David asks the same in the web UI. Both cite the note;
    - change the sentence, sync: both answers cite the new text and not the old;
    - delete the note, sync: it is gone from the search and from the documents page.
@@ -114,8 +114,8 @@ answers without the GitHub tools.
 
 ## Out of scope
 
-- M3c.2 and later. M3c.2 is reserved for nest.
-- A new domain, a login for Pi (pecker-nest `docs/tasks/grove-kb.md`) and any realm change.
+- M3c.2 and later. M3c.2 is reserved for weaver.
+- A new domain, a login for Pi (weaver `docs/tasks/granary-kb.md`) and any realm change.
 - Tuning retrieval or changing the frozen parts (reranker, priorities, HyDE, router, Docling).
 
 ## Pull request

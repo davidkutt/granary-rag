@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Grove AI service",
+    "title": "granary AI service",
     "version": "0.1.0"
   },
   "paths": {

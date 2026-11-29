@@ -4,7 +4,7 @@ import { roleGuard } from './core/role.guard';
 export const routes: Routes = [
   {
     path: '',
-    title: 'Grove',
+    title: 'granary',
     loadComponent: () => import('./features/home/home').then((m) => m.Home),
   },
   {
@@ -13,7 +13,7 @@ export const routes: Routes = [
       url[0]?.path === 'chat' && url.length <= 2
         ? { consumed: url, posParams: url[1] ? { id: url[1] } : undefined }
         : null,
-    title: 'Chat · Grove',
+    title: 'Chat · granary',
     canActivate: [roleGuard],
     data: { role: 'viewer' },
     loadComponent: () =>
@@ -21,35 +21,35 @@ export const routes: Routes = [
   },
   {
     path: 'documents',
-    title: 'Documents · Grove',
+    title: 'Documents · granary',
     canActivate: [roleGuard],
     data: { role: 'viewer' },
     loadComponent: () => import('./features/documents/documents').then((m) => m.Documents),
   },
   {
     path: 'inspector',
-    title: 'Retrieval inspector · Grove',
+    title: 'Retrieval inspector · granary',
     canActivate: [roleGuard],
     data: { role: 'viewer' },
     loadComponent: () => import('./features/inspector/inspector').then((m) => m.Inspector),
   },
   {
     path: 'admin/audit',
-    title: 'Audit log · Grove',
+    title: 'Audit log · granary',
     canActivate: [roleGuard],
     data: { role: 'admin' },
     loadComponent: () => import('./features/admin/audit').then((m) => m.Audit),
   },
   {
     path: 'admin/usage',
-    title: 'Usage · Grove',
+    title: 'Usage · granary',
     canActivate: [roleGuard],
     data: { role: 'admin' },
     loadComponent: () => import('./features/admin/usage').then((m) => m.Usage),
   },
   {
     path: 'admin/reindex',
-    title: 'Re-index · Grove',
+    title: 'Re-index · granary',
     canActivate: [roleGuard],
     data: { role: 'admin' },
     loadComponent: () => import('./features/admin/reindex').then((m) => m.Reindex),

@@ -1,9 +1,9 @@
-# Startup guide — run Grove locally
+# Startup guide — run granary locally
 
 Prerequisite: the toolchain from the **[installation guide](installation.md)** (Node 24, pnpm via Corepack,
 uv, Docker).
 
-Grove uses two development modes (plan.md D18):
+granary uses two development modes (plan.md D18):
 
 - **Mode A (daily):** infrastructure in Docker Compose — Postgres, Qdrant, Keycloak, Phoenix — and the
   three apps running **natively** with hot reload.
@@ -15,7 +15,7 @@ Grove uses two development modes (plan.md D18):
 ## 1. First start (≈ 5 minutes, most of it image downloads)
 
 ```bash
-git clone https://github.com/davidkutt/pecker-grove.git && cd pecker-grove
+git clone https://github.com/davidkutt/granary-rag.git && cd granary
 
 corepack enable pnpm                      # once per machine
 pnpm install                              # web + api
@@ -61,8 +61,8 @@ pnpm dev api ai     # names: web, api, ai
 Or each app on its own (from the repo root):
 
 ```bash
-pnpm --filter @grove/web start                                                   # http://localhost:4200
-pnpm --filter @grove/api start:dev                                               # http://localhost:3000
+pnpm --filter @granary/web start                                                   # http://localhost:4200
+pnpm --filter @granary/api start:dev                                               # http://localhost:3000
 uv run --directory apps/ai-service uvicorn ai_service.main:app --reload --port 8000
 ```
 
@@ -247,7 +247,7 @@ give each folder a label. Mode B mounts only `NOTES_DIR`, so keep the parent to 
 than, say, your whole code folder.
 
 ```dotenv
-NOTES_DIR=/path/to/grove-sources            # holds notes/ and ressources/
+NOTES_DIR=/path/to/granary-sources            # holds notes/ and ressources/
 NOTES_SOURCES=notes=notes,ressources=ressources
 NOTES_EXCLUDE=ressources:unverified         # folders or single notes, comma-separated
 NOTES_GIT_PULL=true                         # Mode A only
@@ -300,25 +300,25 @@ Document from claude.ai / vscode.dev / davidkutt.github.io (so it needs internet
 **Claude Code:**
 
 ```bash
-claude mcp add --transport http grove-kb http://localhost:8000/mcp
+claude mcp add --transport http granary-kb http://localhost:8000/mcp
 ```
 
-In Claude Code, run `/mcp` → `grove-kb` → *Authenticate*. The browser opens Keycloak: log in (e.g. `carol`)
-and allow access on the consent screen (once per user). Then ask, e.g., *"Search the Grove knowledge base:
+In Claude Code, run `/mcp` → `granary-kb` → *Authenticate*. The browser opens Keycloak: log in (e.g. `carol`)
+and allow access on the consent screen (once per user). Then ask, e.g., *"Search the granary knowledge base:
 what happens when the error budget is exhausted?"* — Claude Code calls `search_knowledge_base`.
 
 **VS Code** (`.vscode/mcp.json`, or *MCP: Add Server* → HTTP):
 
 ```json
-{ "servers": { "grove-kb": { "type": "http", "url": "http://localhost:8000/mcp" } } }
+{ "servers": { "granary-kb": { "type": "http", "url": "http://localhost:8000/mcp" } } }
 ```
 
 Start the server, allow the authentication prompt, log in in the browser; the tools are then available in
 chat (agent mode).
 
-**Pi** (pecker-nest): the server `kb` is already in nest's `agent/mcp.json`. Pi's own metadata document on
-pi.dev is one Keycloak cannot parse, so nest uses a copy on GitHub Pages
-(`https://davidkutt.github.io/pecker-nest/oauth/pi-client.json`, policy `mcp-pi`). Log in once (the same in bash
+**Pi** (weaver): the server `kb` is already in weaver's `agent/mcp.json`. Pi's own metadata document on
+pi.dev is one Keycloak cannot parse, so weaver uses a copy on GitHub Pages
+(`https://davidkutt.github.io/weaver-coding-agent/oauth/pi-client.json`, policy `mcp-pi`). Log in once (the same in bash
 and fish):
 
 ```bash
@@ -351,7 +351,7 @@ on GitHub, so it needs internet) and deletes the ingested file. It needs `LLM_PR
 against whatever serves http://localhost:4200 — Mode B as in CI, or Mode A:
 
 ```bash
-pnpm --filter @grove/e2e exec playwright install chromium   # once per machine
+pnpm --filter @granary/e2e exec playwright install chromium   # once per machine
 LLM_PROVIDER=fake pnpm stack:up:full                        # free: no LLM tokens
 pnpm e2e
 ```
@@ -522,5 +522,5 @@ exchange on both internal hops, `kb.ingest_url`), **M2.5** (GitHub MCP server, s
 daily cost caps with `/api/me/usage` and the admin usage page at http://localhost:4200/admin/usage, README and
 [system card](../system-card.md)) are done; **M2.8** (Claude Code / VS Code log in to the MCP server through
 Keycloak, [§4](#use-the-knowledge-base-from-claude-code--vs-code)) is code-complete. Phase 3a (retrieval
-quality) is done through M3a.7. From here on, Grove becomes a daily-use tool on your notes:
+quality) is done through M3a.7. From here on, granary becomes a daily-use tool on your notes:
 [plan-daily-use.md](../../plan-daily-use.md).

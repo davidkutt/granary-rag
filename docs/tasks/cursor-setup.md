@@ -1,10 +1,10 @@
-# Task: Cursor setup for Grove
+# Task: Cursor setup for granary
 
 Written by the planning chat on 16 November 2026 against `main` at `ba97ff5`. Claude Code does this task. Commit this brief as `docs/tasks/cursor-setup.md` in the first commit of your pull request. `AGENTS.md` applies in full: pull request only, never merge, commands for David in bash first and fish second.
 
 ## Goal
 
-David works on Grove in Cursor (Grok 4.7) as well as in Pi (nest) and Claude Code. Grove already has `.pi/gate.json` and `.pi/protect.json`; hooks built in pecker-nest will apply both in Cursor. This task adds the few things Cursor needs inside this repository. It does not restructure `AGENTS.md`.
+David works on granary in Cursor (Grok 4.7) as well as in Pi (weaver) and Claude Code. granary already has `.pi/gate.json` and `.pi/protect.json`; hooks built in weaver will apply both in Cursor. This task adds the few things Cursor needs inside this repository. It does not restructure `AGENTS.md`.
 
 ## What we know
 
@@ -21,7 +21,7 @@ David works on Grove in Cursor (Grok 4.7) as well as in Pi (nest) and Claude Cod
 
 1. **`.cursorignore`:** the paths of the `read` list in `.pi/protect.json`, in ignore-file syntax. `.env.example` stays readable. Add a comment that the list mirrors `.pi/protect.json` and that terminal commands are stopped by the hook, not by this file.
 
-2. **`AGENTS.md`, one new section "Working in Cursor"** next to "Working in Pi (nest)", as short as that one:
+2. **`AGENTS.md`, one new section "Working in Cursor"** next to "Working in Pi (weaver)", as short as that one:
    - hooks apply `.pi/protect.json` and run `.pi/gate.json` after code changes; a block is reported to David with its reason, never worked around;
    - an agent never edits `.pi/`, `.cursorignore` or `.cursor/hooks.json`;
    - `git push` of a feature branch asks David for confirmation; everything else in the Workflow section applies unchanged;
@@ -33,7 +33,7 @@ David works on Grove in Cursor (Grok 4.7) as well as in Pi (nest) and Claude Cod
 
 4. **Findings, in `docs/research/cursor-tooling.md`,** each row with a source and read date:
    - **Context7** (or an equivalent) for NestJS, FastAPI and the other libraries newer than the models: who runs it, what it sends, whether it needs a key, and a recommendation. Do not add it in this pull request.
-   - **Grove's own `/mcp` in Cursor:** which client id Cursor's MCP client presents (host of its metadata document, or dynamic registration), and what the realm would need for it. Read ADR-0014 and the realm file; change neither.
+   - **granary's own `/mcp` in Cursor:** which client id Cursor's MCP client presents (host of its metadata document, or dynamic registration), and what the realm would need for it. Read ADR-0014 and the realm file; change neither.
    - **Size of `AGENTS.md`:** its size in tokens, and which sections Cursor could do without on most requests. Propose at most one change that keeps the file fully usable for Pi and Claude Code, or say that none is worth it.
 
 5. **`.gitignore`:** `.cursorignore` and `.cursor/mcp.json` are tracked; nothing else under `.cursor/` is.
@@ -46,7 +46,7 @@ David works on Grove in Cursor (Grok 4.7) as well as in Pi (nest) and Claude Cod
 
 ## David's part
 
-Review and merge. Then, once the adapter from pecker-nest is installed, the hand checks in `cursor-handschritte.md`.
+Review and merge. Then, once the adapter from weaver is installed, the hand checks in `cursor-handschritte.md`.
 
 ## Acceptance checks
 
@@ -57,4 +57,4 @@ Review and merge. Then, once the adapter from pecker-nest is installed, the hand
 
 ## Out of scope
 
-The hooks, Cursor's user rule, the reviewer subagent and shared skills (all in pecker-nest); moving skills to `.agents/skills/`; any change to how Pi or Claude Code work here.
+The hooks, Cursor's user rule, the reviewer subagent and shared skills (all in weaver); moving skills to `.agents/skills/`; any change to how Pi or Claude Code work here.
