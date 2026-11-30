@@ -1,11 +1,11 @@
-# Weekly, grouped updates (plan.md D2). Major versions are deliberate decisions (Node LTS line,
+# Monthly, grouped updates while the daily-use track is frozen (plan-daily-use.md D128; weekly before, plan.md D2). Major versions are deliberate decisions (Node LTS line,
 # Postgres data format, Keycloak realm format), so container images only get minor/patch bumps.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     # pnpm 12 refuses releases younger than its minimum release age.
     cooldown:
       default-days: 7
@@ -17,7 +17,7 @@ updates:
   - package-ecosystem: uv
     directory: /apps/ai-service
     schedule:
-      interval: weekly
+      interval: monthly
     groups:
       python:
         patterns: ['*']
@@ -26,7 +26,10 @@ updates:
   - package-ecosystem: docker
     directories: [/apps/web, /apps/api, /apps/ai-service]
     schedule:
-      interval: weekly
+      interval: monthly
+    groups:
+      docker:
+        patterns: ['*']
     ignore:
       - dependency-name: '*'
         update-types: [version-update:semver-major]
@@ -39,7 +42,10 @@ updates:
   - package-ecosystem: docker-compose
     directory: /infra/compose
     schedule:
-      interval: weekly
+      interval: monthly
+    groups:
+      compose:
+        patterns: ['*']
     ignore:
       - dependency-name: '*'
         update-types: [version-update:semver-major]
@@ -47,7 +53,7 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     groups:
       actions:
         patterns: ['*']
