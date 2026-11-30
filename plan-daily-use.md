@@ -1,6 +1,6 @@
 # plan-daily-use.md — Phase 3c: Daily use
 
-> **Status:** Draft v1 · **Updated:** 2026-10-26 · replaces the rest of `plan-phase-3.md` (M3a.8–M3b.9) and parks
+> **Status:** Draft v1, daily-use track frozen (D128) · **Updated:** 2026-11-30 · replaces the rest of `plan-phase-3.md` (M3a.8–M3b.9) and parks
 > `roadmap-phases-3-6.md` and `plan-phase-4.md` … `plan-phase-6.md`.
 > **Goal change:** granary is no longer built toward a portfolio roadmap (Kubernetes, Azure, MLOps). It becomes a
 > **tool you use every day**, on **your Markdown notes**, from **Claude Code / VS Code and the web UI**, on the
@@ -46,6 +46,7 @@ IDs continue after the parked plans (D76–D120), so nothing clashes.
 | D125 | **Seed-user ids are pinned in `realm-kb.json`.** A realm change then means recreating only Keycloak's database; owners of documents and conversations survive |
 | D126 | **Retrieval quality is measured on your notes** (`notes_v1`, built from feedback, kept out of git). The demo golden set stays as CI's engine regression test |
 | D127 | **Sources status:** after every notes sync the API pushes what it read and indexed to the AI service (`PUT /v1/sources/status` as its service account), and the `kb:read` MCP tool `index_status` returns the last push. In memory on both sides, no migration. The commit is read from `.git` files, not with the `git` binary (Mode B has none). granary doesn't check uncommitted changes or the remote (weaver's `doctor.sh` does). No realm change, no new client role, no new logins: Keycloak 26.8 gives the service-account token and an exchanged user token the same `aud` and `azp`, so the AI service admits only `preferred_username = service-account-kb-api` |
+| D128 | **Daily-use track frozen (2026-11-30).** Interactive search over the notes (granary-research, granary-study) runs on QMD through MCP in Pi and Cursor; magpie and nuthatch build their own index per run from the checkout. granary stays as a portfolio piece and as cowbird's target. Only M3c.2 continues, with QMD as its baseline; if granary wins clearly there, that is the reason to run it daily after all. M3c.3 and M3c.4 are parked; open M3c.0/M3c.1 hand checks wait until then. Dependabot runs monthly while frozen |
 
 ---
 
@@ -146,6 +147,9 @@ Deviations:
 
 ### M3c.2 Feedback becomes eval items (M)
 
+> **Still on after the freeze (D128).** Without daily use there is little feedback, so the synthetic
+> bootstrap is the main source of `notes_v1`.
+
 - **Reuse:** `feedback` (up/down plus comment), `messages.answerStatus` (`abstained` / `no_kb`) and `topScore`.
 - **New:**
   - An admin "Review" list of thumbs-down and abstained questions with their cited sources.
@@ -160,8 +164,10 @@ Deviations:
 - **Once it has about 40 items:** decide the reranker, HyDE, priorities and the LLM router on it; delete
   whatever still loses. Recalibrate `RETRIEVAL_SCORE_THRESHOLD` (0.55, set on the demo corpus) on its
   unanswerable items: it was left for golden v2 (M3a.6), which `notes_v1` replaces.
+- **QMD baseline (D128):** run the same `notes_v1` questions against QMD over the same notes and report
+  both side by side (hit@5, nDCG@10). granary has to win clearly to go back to daily use.
 
-### M3c.3 Skills (M)
+### M3c.3 Skills (M) — parked (D128)
 
 - M3a.9 (D63) trimmed: the `skills/` loader, `load_skill` / `read_skill_file`, tool narrowing, and the skill
   name and hash on spans.
@@ -170,7 +176,7 @@ Deviations:
 - The skills are also exposed as MCP prompts on `/mcp`, so Claude Code gets them.
 - About 5 skill tasks in `agent_v2`.
 
-### M3c.4 Long-term memory (M)
+### M3c.4 Long-term memory (M) — parked (D128)
 
 - M3b.7 (D72) as planned: `user_memory` plus proposals, a confirmation chip, a memory page, `memory.propose`.
 - The ADR takes the next free number.
@@ -187,6 +193,7 @@ Deviations:
 
 | Item | Why | Back when |
 |---|---|---|
+| M3c.3 skills, M3c.4 long-term memory | Daily-use track frozen (D128) | granary wins M3c.2 clearly against QMD |
 | M3a.8 code-aware RAG | Claude Code already searches code locally | You want search across several repos |
 | M3a.10 golden v2 on the demo corpus | Replaced by `notes_v1` (D126) | — |
 | M3b.1–M3b.3 judge, synthetic data, judge gate | Paid per run, portfolio rigor | Answer quality regresses unnoticed |

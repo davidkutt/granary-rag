@@ -100,7 +100,7 @@ citations, with every retrieval change measured by evals and every request trace
 
 **Goal since 2026-10-26: a daily-use tool for one person on a 16 GB M1.** The corpus is the user's Markdown
 notes, and it's used from Claude Code / VS Code (`/mcp`) and the web UI. There is no Kubernetes, Azure or
-public demo. What's next is in [plan-daily-use.md](plan-daily-use.md) (Phase 3c, M3c.0–M3c.5). Phases 4–6 and
+public demo. **Frozen since 2026-11-30 (D128):** only M3c.2 continues, with QMD as baseline; M3c.3/M3c.4 are parked. What's next is in [plan-daily-use.md](plan-daily-use.md) (Phase 3c, M3c.0–M3c.5). Phases 4–6 and
 the rest of Phase 3 are parked.
 
 **Phase 1 is done except M1.7**: M1.0 (repo, skeletons, local infra, CI), M1.1 (auth walking skeleton),
