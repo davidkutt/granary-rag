@@ -8,7 +8,7 @@ name: fs100 # old project name kept: renaming it orphans the volumes (`fs100_*`)
 
 services:
   postgres:
-    image: postgres:17.11
+    image: postgres:17.12
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dev-only-change-me}
@@ -27,7 +27,7 @@ services:
     restart: unless-stopped
 
   qdrant:
-    image: qdrant/qdrant:v1.20.0
+    image: qdrant/qdrant:v1.20.2
     environment:
       QDRANT__TELEMETRY_DISABLED: 'true'
     ports:
@@ -50,7 +50,7 @@ services:
     restart: unless-stopped
 
   keycloak:
-    image: quay.io/keycloak/keycloak:26.8.2-2
+    image: quay.io/keycloak/keycloak:26.8.2-3
     # Experimental, for Claude Code / VS Code at /mcp (ADR-0014). Never drop them: the realm's CIMD
     # policies then break every login, and a fresh import refuses to start.
     command: ['start-dev', '--import-realm', '--features=cimd,resource-indicators']
@@ -113,7 +113,7 @@ services:
   # service sends the PAT (GITHUB_PAT_READ) with each request, so the container holds no secret. Server-side
   # read-only + lockdown; the allow-list lives in config/mcp_servers.yaml. Distroless: no healthcheck.
   github-mcp:
-    image: ghcr.io/github/github-mcp-server:v2.1.0
+    image: ghcr.io/github/github-mcp-server:v2.3.0
     command:
       [
         http,
