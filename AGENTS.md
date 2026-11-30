@@ -1,13 +1,13 @@
 # AGENTS.md
 
-Guide for every coding agent working in Grove (Cursor, Pi/nest, Claude Code and others). Read this
+Guide for every coding agent working in granary (Cursor, Pi/weaver, Claude Code and others). Read this
 first; follow the links only when the task needs them. `CLAUDE.md` only points here.
 
 ## ALWAYS rules
 
 1. **ALWAYS record learnings.** Whenever the user is frustrated with the code you produced or criticizes
    it, you MUST add a new rule to [Applied Learnings](#applied-learnings) in the same turn — one line,
-   phrased as an actionable rule, not a story (in Pi: see [Working in Pi](#working-in-pi-nest)).
+   phrased as an actionable rule, not a story (in Pi: see [Working in Pi](#working-in-pi-weaver)).
    Follow every Applied Learning unless the user tells you to ignore it or ignoring it is absolutely
    necessary for the user's task.
 2. **ALWAYS keep comments minimal.** Add a code comment only when absolutely necessary (a non-obvious
@@ -30,8 +30,8 @@ first; follow the links only when the task needs them. `CLAUDE.md` only points h
   PR descriptions or chat). Only `.env.example` with dev placeholders is committed.
 - **Session handoff:** end every session with a short handoff: branch and PR link, what changed, the
   checks you ran and their results, what you skipped or did not check and the risks (see LAZY RULES),
-  open questions, and in Pi the "Learnings" block. A supervised nest session gets its handoff from the
-  supervisor's nest-handoff procedure.
+  open questions, and in Pi the "Learnings" block. A supervised weaver session gets its handoff from the
+  supervisor's weaver-handoff procedure.
 
 ## Capturing lessons: rule, skill, or nothing
 
@@ -46,7 +46,7 @@ When I correct you, or when you finish a task, decide where the lesson belongs:
 - **One-off** → nothing.
 
 Don't interrupt the task for a skill. At the end, create it and tell me in one line what you added. In Pi,
-report it instead of creating it — see [Working in Pi](#working-in-pi-nest).
+report it instead of creating it — see [Working in Pi](#working-in-pi-weaver).
 
 When creating or updating a skill:
 - Path: `.agents/skills/<name>/SKILL.md` for this repo,
@@ -67,12 +67,12 @@ When creating or updating a skill:
   from AGENTS.md.
 - Don't reference the skill in AGENTS.md; the description handles discovery.
 
-## Working in Pi (nest)
+## Working in Pi (weaver)
 
-Applies only to agents running in Pi (pecker-nest). Agents in other tools (Cursor, Claude Code) skip this
+Applies only to agents running in Pi (weaver). Agents in other tools (Cursor, Claude Code) skip this
 section.
 
-- You cannot push, and cannot edit `.pi/`, `~/.claude` or the rest of the harness (pecker-nest, Pi's agent
+- You cannot push, and cannot edit `.pi/`, `~/.claude` or the rest of the harness (weaver, Pi's agent
   directory). So for anything the rules above tell you to
   *record* — an Applied Learning, a new or updated skill — do not edit the file: put the finished text in
   your final message under "Learnings", and David or the supervising agent copies it over.
@@ -95,7 +95,7 @@ Applies only to agents running in Cursor. Agents in other tools (Pi, Claude Code
 
 ## What this is
 
-Grove is a RAG/agent assistant: upload domain-tagged documents, ask questions, get streamed answers with
+granary is a RAG/agent assistant: upload domain-tagged documents, ask questions, get streamed answers with
 citations, with every retrieval change measured by evals and every request traced.
 
 **Goal since 2026-10-26: a daily-use tool for one person on a 16 GB M1.** The corpus is the user's Markdown
@@ -190,21 +190,21 @@ pnpm kb:backfill-originals                # store originals of pre-M3a.1 documen
 pnpm kb:reindex [--force --reason "…"]    # rebuild kb_current from originals behind the eval gate; --rollback; needs `pnpm dev ai`
 pnpm e2e                                  # Playwright smoke; needs a running stack, LLM_PROVIDER=fake
 pnpm stack:backup                         # pg_dumpall into backups/ (git-ignored); run before anything destructive
-pnpm --filter @grove/api db:generate      # Drizzle migration after editing apps/api/src/db/schema.ts
+pnpm --filter @granary/api db:generate      # Drizzle migration after editing apps/api/src/db/schema.ts
 ```
 
 Fast feedback — run only what you touched:
 
 ```bash
-pnpm --filter @grove/api exec vitest run src/app.controller.spec.ts
-pnpm --filter @grove/api test:e2e                      # test/*.e2e-spec.ts
-pnpm --filter @grove/web test --include src/app/app.spec.ts
+pnpm --filter @granary/api exec vitest run src/app.controller.spec.ts
+pnpm --filter @granary/api test:e2e                      # test/*.e2e-spec.ts
+pnpm --filter @granary/web test --include src/app/app.spec.ts
 uv run --directory apps/ai-service pytest tests/test_health.py::test_healthz_reports_ok
-pnpm --filter @grove/api lint   |   pnpm --filter @grove/web lint   |   pnpm lint:ai
+pnpm --filter @granary/api lint   |   pnpm --filter @granary/web lint   |   pnpm lint:ai
 ```
 
-Generators: `pnpm --filter @grove/web ng generate component features/x/x`,
-`pnpm --filter @grove/api exec nest generate module x`. Python deps: `uv add [--dev] <pkg>` in
+Generators: `pnpm --filter @granary/web ng generate component features/x/x`,
+`pnpm --filter @granary/api exec nest generate module x`. Python deps: `uv add [--dev] <pkg>` in
 `apps/ai-service`. Never install CLIs globally.
 
 **Done means:** `pnpm lint && pnpm test` pass (that is what CI runs; also `pnpm build` for web/api changes).
@@ -242,7 +242,7 @@ Generators: `pnpm --filter @grove/web ng generate component features/x/x`,
   (in-process PGlite) and need no Docker; `test/support.ts` builds the app with test JWT keys.
 - **Contracts:** Nest's OpenAPI comes from Zod schemas (`@Body({ schema })`, `@ApiOkResponse({ standardSchema })`;
   `.meta({ id })` names a component). Relayed bodies (`/api/chat`, `/api/search`) are validated only by the AI
-  service; their types live in `@grove/contracts/ai-service`. `contracts:generate` boots the API from the repo
+  service; their types live in `@granary/contracts/ai-service`. `contracts:generate` boots the API from the repo
   root with logging off, so a cwd-relative file path in API config makes it exit 1 without a message.
 - **AI service tests** never download models or need Docker: they fake fastembed (`tests/support.py`; BM25 and the cross-encoder via an
   autouse fixture in `conftest.py`, which also sends PDFs to pypdf instead of Docling) and use `support.OFFLINE` (Qdrant and the `ai` database in-process, no worker); `drain(client)` runs the queued

@@ -25,7 +25,7 @@ Keycloak 26.8 and the MCP SDK v2. Only the model-written query leaves the machin
 has a docs index of its own. If it starts answering 429, switch that entry to the stdio package with the
 key passed through `env` (`${env:CONTEXT7_API_KEY}`), not through a remote header.
 
-## 2. Grove's own `/mcp` in Cursor
+## 2. granary's own `/mcp` in Cursor
 
 | Finding | Source | Read |
 |---|---|---|
@@ -49,7 +49,7 @@ realm would need, per path (none verified on a Keycloak):
   the CIMD clients), PKCE through the existing `pkce-for-public-clients` policy, and audience
   `http://localhost:8000/mcp`. Open point: how Keycloak's `resource-indicators` treats `resource` for a client
   the CIMD executor did not create (ADR-0014: a `resource_url` client "only matters for pre-registered
-  clients"). Cursor's side is then `"grove": {"url": "http://localhost:8000/mcp", "auth": {"CLIENT_ID":
+  clients"). Cursor's side is then `"granary": {"url": "http://localhost:8000/mcp", "auth": {"CLIENT_ID":
   "kb-cursor", "scopes": ["kb:read"]}}` in `.cursor/mcp.json`: no secret, nothing machine-specific. ADR-0014's
   objection to pre-registered clients (a client id and a callback port per tool, entered by hand) does not
   apply: Cursor fixes the port itself and the client id would be committed.

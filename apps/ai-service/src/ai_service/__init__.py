@@ -1,4 +1,4 @@
-"""Grove AI service: everything AI lives here (see plan.md, D3)."""
+"""granary AI service: everything AI lives here (see plan.md, D3)."""
 
 from importlib.metadata import version
 

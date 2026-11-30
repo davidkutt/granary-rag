@@ -1,6 +1,6 @@
 # Task: report what the knowledge base has indexed (sources status)
 
-Written by the cross-project planning chat on 25 November 2026. Claude Code does this task. pecker-nest has a
+Written by the cross-project planning chat on 25 November 2026. Claude Code does this task. weaver has a
 follow-up task (`docs/tasks/kb-sources-status.md` there) that uses the MCP tool built here.
 
 Read first: `AGENTS.md`, `plan-daily-use.md` (D121–D126, M3c.1), `apps/api/src/documents/sources.service.ts`,
@@ -10,12 +10,12 @@ Read first: `AGENTS.md`, `plan-daily-use.md` (D121–D126, M3c.1), `apps/api/src
 
 ## Problem
 
-David can't tell what grove has indexed from his notes repositories (the labelled folders in `NOTES_DIR`):
+David can't tell what granary has indexed from his notes repositories (the labelled folders in `NOTES_DIR`):
 whether a merge reached the index, whether a note was skipped, whether an ingest failed. Today:
 
 - `SourcesService.run()` returns a `SyncResult`, but the interval and boot runs only log counts
   (`Sources: 1 added, 0 updated, 0 deleted, 1 skipped`). The result is gone after that.
-- Grove doesn't record which commit of a checkout it read.
+- granary doesn't record which commit of a checkout it read.
 - A failed `git pull --ff-only` (feature branch checked out, diverged, offline) lands in `skipped` as
   `<label>:`, and the sync continues with the old files. Only that one log line shows it.
 - In Mode B `NOTES_GIT_PULL` is off, so a checkout only moves when David pulls it himself.
@@ -24,9 +24,9 @@ whether a merge reached the index, whether a note was skipped, whether an ingest
 
 ## Goal
 
-After every sync, grove knows per notes folder which commit it read, whether the pull worked, what it
+After every sync, granary knows per notes folder which commit it read, whether the pull worked, what it
 added, changed, deleted, excluded and skipped, and which documents are still in progress or failed. David
-sees this on the documents page; MCP clients (Claude Code, VS Code, Pi in pecker-nest) get it from a new
+sees this on the documents page; MCP clients (Claude Code, VS Code, Pi in weaver) get it from a new
 `kb:read` tool `index_status`.
 
 ## Decisions (made; don't reopen)
@@ -36,7 +36,7 @@ sees this on the documents page; MCP clients (Claude Code, VS Code, Pi in pecker
 | S1 | **The API pushes the status to the AI service** after every run. The MCP tool returns the last pushed status. | The status lives in the API, the MCP server in the AI service. A pull from the AI service would need a new client role for `kb-ai`: a realm change, a Keycloak database recreate and new logins for Claude Code, VS Code and Pi. The push uses the existing API → AI service hop with the API's service account. |
 | S2 | **In memory on both sides.** No migration. | The API syncs at boot. After a restart of the AI service the status returns with the next run (at most `SOURCES_SYNC_MINUTES`). |
 | S3 | **The commit is read from `.git` files, not with the `git` binary.** | Mode B mounts the notes read-only into an image without git. |
-| S4 | **Grove doesn't check uncommitted changes or the remote.** | Without git it can't. pecker-nest's `doctor.sh` checks these on the host, where git, `gh` and the network are available. |
+| S4 | **granary doesn't check uncommitted changes or the remote.** | Without git it can't. weaver's `doctor.sh` checks these on the host, where git, `gh` and the network are available. |
 
 Record S1–S4 as **D127** in `plan-daily-use.md` §2. No ADR: the push uses the API → AI service hop that D36
 and ADR-0009 already describe.
@@ -143,7 +143,7 @@ them.
 
 ## Out of scope
 
-- Comparing with GitHub (remote commit, open pull requests) and uncommitted changes: pecker-nest's `doctor.sh` does that.
+- Comparing with GitHub (remote commit, open pull requests) and uncommitted changes: weaver's `doctor.sh` does that.
 - Pulling in Mode B, a status history, alerts.
 - Any change to the realm, to `NOTES_EXCLUDE` handling or to what a sync ingests.
 
@@ -153,7 +153,7 @@ them.
 2. Hand check on the daily stack: restart `pnpm dev`. The documents page shows each folder's commit, and it
    matches `git -C <checkout> rev-parse --short HEAD` (same in bash and fish). In Claude Code or Pi,
    `index_status` returns the same commit.
-3. Then pecker-nest's task `kb-sources-status.md`, part 2.
+3. Then weaver's task `kb-sources-status.md`, part 2.
 
 ## Pull request
 

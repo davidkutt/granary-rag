@@ -53,13 +53,13 @@ real metadata documents and a scripted PKCE login (`.agents/skills/realm-check/c
 | kb-web token at `/mcp` · kb-web asking for `kb:read` | 401 · `invalid_scope` |
 | ADR-0009 token matrix | unchanged |
 
-## Amendment 2026-11-15: Pi (pecker-nest) as a third client
+## Amendment 2026-11-15: Pi (weaver) as a third client
 
 Pi's own document (`https://pi.dev/oauth/client.json`) is not parsed by Keycloak 26.8.2: it carries
 `token_endpoint_auth_methods_supported`, a server-metadata field, and Keycloak's parser rejects unknown fields
-("Client Metadata fetch failed"; RFC 7591 says servers must ignore them). nest therefore publishes a copy
-without that field, `client_uri` and `logo_uri` at `https://davidkutt.github.io/pecker-nest/oauth/pi-client.json`
-(nest's `gh-pages` branch) and sets it as `oauth.clientId`. A third policy and profile `mcp-pi`
+("Client Metadata fetch failed"; RFC 7591 says servers must ignore them). weaver therefore publishes a copy
+without that field, `client_uri` and `logo_uri` at `https://davidkutt.github.io/weaver-coding-agent/oauth/pi-client.json`
+(weaver's `gh-pages` branch) and sets it as `oauth.clientId`. A third policy and profile `mcp-pi`
 follow the pattern above: host `davidkutt.github.io`, trusted domains `davidkutt.github.io`, `127.0.0.1`,
 `localhost`, same resource allow-list. Only David's GitHub account can publish under that host. The
 alternatives were a pre-registered public client (reverses this ADR) and waiting for Keycloak or Pi to fix it.

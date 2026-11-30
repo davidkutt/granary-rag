@@ -2,7 +2,7 @@
 
 > **Status:** Draft v1 · **Updated:** 2026-10-26 · replaces the rest of `plan-phase-3.md` (M3a.8–M3b.9) and parks
 > `roadmap-phases-3-6.md` and `plan-phase-4.md` … `plan-phase-6.md`.
-> **Goal change:** Grove is no longer built toward a portfolio roadmap (Kubernetes, Azure, MLOps). It becomes a
+> **Goal change:** granary is no longer built toward a portfolio roadmap (Kubernetes, Azure, MLOps). It becomes a
 > **tool you use every day**, on **your Markdown notes**, from **Claude Code / VS Code and the web UI**, on the
 > **16 GB M1**. Decided 2026-10-26.
 
@@ -45,7 +45,7 @@ IDs continue after the parked plans (D76–D120), so nothing clashes.
 | D124 | **Done** means the milestone's hand check ran on the daily stack, not only in tests or on a throwaway stack |
 | D125 | **Seed-user ids are pinned in `realm-kb.json`.** A realm change then means recreating only Keycloak's database; owners of documents and conversations survive |
 | D126 | **Retrieval quality is measured on your notes** (`notes_v1`, built from feedback, kept out of git). The demo golden set stays as CI's engine regression test |
-| D127 | **Sources status:** after every notes sync the API pushes what it read and indexed to the AI service (`PUT /v1/sources/status` as its service account), and the `kb:read` MCP tool `index_status` returns the last push. In memory on both sides, no migration. The commit is read from `.git` files, not with the `git` binary (Mode B has none). Grove doesn't check uncommitted changes or the remote (pecker-nest's `doctor.sh` does). No realm change, no new client role, no new logins: Keycloak 26.8 gives the service-account token and an exchanged user token the same `aud` and `azp`, so the AI service admits only `preferred_username = service-account-kb-api` |
+| D127 | **Sources status:** after every notes sync the API pushes what it read and indexed to the AI service (`PUT /v1/sources/status` as its service account), and the `kb:read` MCP tool `index_status` returns the last push. In memory on both sides, no migration. The commit is read from `.git` files, not with the `git` binary (Mode B has none). granary doesn't check uncommitted changes or the remote (weaver's `doctor.sh` does). No realm change, no new client role, no new logins: Keycloak 26.8 gives the service-account token and an exchanged user token the same `aud` and `azp`, so the AI service admits only `preferred_username = service-account-kb-api` |
 
 ---
 
@@ -61,7 +61,7 @@ Sizes at the current pace: S < half a day, M ≈ 1 day, L ≈ 2–3 days.
   matrix plus the scripted Claude Code CIMD login)
 - [ ] Recreate only Keycloak's database on the daily stack (`docs/setup/startup.md` §7) and confirm the
   documents are still listed under the same users
-- [ ] Hand check: Claude Code, VS Code and Pi (pecker-nest, `pi mcp login kb`) log in to `/mcp`, and
+- [ ] Hand check: Claude Code, VS Code and Pi (weaver, `pi mcp login kb`) log in to `/mcp`, and
   `search_knowledge_base` returns hits
 - [ ] Daily run mode: measure Mode B (`pnpm stack:up:full`) with bge-m3, contextual retrieval and a Docling PDF
   peak (`pnpm mem` plus `sysctl vm.swapusage`); add `mem_limit` per compose service. Only if D50 still fails,
@@ -109,7 +109,7 @@ Sizes at the current pace: S < half a day, M ≈ 1 day, L ≈ 2–3 days.
   Mode A only), so a second notes repository syncs next to the first with its unreviewed folder left out
 - [x] Added 2026-11-19: taxonomy v3, six `security/` sub-topics (`ai-defences`, `red-teaming`,
   `ai-governance`, `mcp`, `bug-bounty`, `web-vulns`) for the AI-security notes, whose three-level topic
-  ids Grove rejected; no new domain, since search filters stay at domain level and `security` covers them
+  ids granary rejected; no new domain, since search filters stay at domain level and `security` covers them
 - [x] Added 2026-11-19: `routing_v2` (v1 plus 12 AI-security, MCP and bug-bounty questions) as the
   routing eval default, so the `security` description change can be measured
 - [x] Measured 2026-11-19 (embedding router, bge-m3, `routing_v2`): naming AI security, bug bounty and web

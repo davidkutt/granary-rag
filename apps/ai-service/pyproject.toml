@@ -1,7 +1,7 @@
 [project]
 name = "ai-service"
 version = "0.1.0"
-description = "Grove AI service: ingestion, retrieval, grounded chat, evals and tracing (FastAPI)"
+description = "granary AI service: ingestion, retrieval, grounded chat, evals and tracing (FastAPI)"
 license = "MIT"
 requires-python = ">=3.13,<3.14"
 dependencies = [

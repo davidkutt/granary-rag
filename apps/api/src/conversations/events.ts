@@ -1,4 +1,4 @@
-import type { components } from '@grove/contracts/ai-service';
+import type { components } from '@granary/contracts/ai-service';
 
 type Schemas = components['schemas'];
 

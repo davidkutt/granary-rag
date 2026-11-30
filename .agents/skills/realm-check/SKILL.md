@@ -1,6 +1,6 @@
 ---
 name: realm-check
-description: Checks a change to infra/keycloak/realm-kb.json on a throwaway Keycloak on :8081 (container grove-m24-kc, or the plain distribution where Docker is missing) — token claims, token-exchange matrix of ADR-0009, CIMD logins of Claude Code / VS Code / Pi (ADR-0014), and optionally the API and AI service on :3001/:8001 against it — without resetting the user's stack or touching their running `pnpm dev`. Use when editing the realm, client scopes, client policies, token exchange, service accounts or MCP audiences ("does the realm import work", "check the token matrix", "verify kb-ai / kb-api exchange", "does Claude Code's login still work").
+description: Checks a change to infra/keycloak/realm-kb.json on a throwaway Keycloak on :8081 (container granary-m24-kc, or the plain distribution where Docker is missing) — token claims, token-exchange matrix of ADR-0009, CIMD logins of Claude Code / VS Code / Pi (ADR-0014), and optionally the API and AI service on :3001/:8001 against it — without resetting the user's stack or touching their running `pnpm dev`. Use when editing the realm, client scopes, client policies, token exchange, service accounts or MCP audiences ("does the realm import work", "check the token matrix", "verify kb-ai / kb-api exchange", "does Claude Code's login still work").
 ---
 
 # Realm change on a throwaway Keycloak
@@ -11,8 +11,8 @@ This recipe never touches it. Scratch files go to the session scratchpad (`$S`).
 1. Start Keycloak on :8081 with the edited file (≈ 20 s; rerun after each edit, the import runs once):
 
    ```bash
-   docker rm -f grove-m24-kc 2>/dev/null
-   docker run -d --name grove-m24-kc -p 127.0.0.1:8081:8080 -e KC_BOOTSTRAP_ADMIN_USERNAME=admin \
+   docker rm -f granary-m24-kc 2>/dev/null
+   docker run -d --name granary-m24-kc -p 127.0.0.1:8081:8080 -e KC_BOOTSTRAP_ADMIN_USERNAME=admin \
      -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin -e KC_HOSTNAME=http://localhost:8081 \
      -v "$PWD/infra/keycloak/realm-kb.json:/opt/keycloak/data/import/realm-kb.json:ro" \
      quay.io/keycloak/keycloak:26.8.2-2 start-dev --import-realm --features=cimd,resource-indicators
@@ -37,8 +37,8 @@ This recipe never touches it. Scratch files go to the session scratchpad (`$S`).
    `.agents/skills/realm-check/cimd-login.sh carol | python3 .agents/skills/realm-check/claims.py` (Claude Code,
    `kb:read offline_access`) → `aud=http://localhost:8000/mcp`, `kb:read`, roles `[viewer, offline_access]`; VS Code:
    `cimd-login.sh bob https://vscode.dev/oauth/client-metadata.json http://127.0.0.1:33418/ "kb:read kb:write"`;
-   Pi (nest's copy of its document):
-   `cimd-login.sh carol https://davidkutt.github.io/pecker-nest/oauth/pi-client.json http://127.0.0.1:39773/callback`.
+   Pi (weaver's copy of its document):
+   `cimd-login.sh carol https://davidkutt.github.io/weaver-coding-agent/oauth/pi-client.json http://127.0.0.1:39773/callback`.
    A wrong 5th arg (`resource`), a redirect URI not in the document or a `client_id` on another host →
    `authorize refused: 400`. The full table is in ADR-0014.
 3. Optional, the apps against it. The realm's MCP audience must be the port you run on, so import a copy:
@@ -53,7 +53,7 @@ This recipe never touches it. Scratch files go to the session scratchpad (`$S`).
      LLM_PROVIDER=fake APPROVAL_SIGNING_KEY=dev-only-change-me-approval-signing-key \
      OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4317 RETRIEVAL_SCORE_THRESHOLD=0.5 \
      uv run uvicorn ai_service.main:app --host 127.0.0.1 --port 8001 > $S/ai8001.log 2>&1   # background
-   pnpm --filter @grove/api build
+   pnpm --filter @granary/api build
    env -i PATH="$PATH" HOME="$HOME" API_PORT=3001 API_DATABASE_URL=:memory: \
      KEYCLOAK_ISSUER=http://localhost:8081/realms/kb KEYCLOAK_CLIENT_SECRET=dev-only-change-me \
      AI_SERVICE_URL=http://localhost:8001 node apps/api/dist/main.js > $S/api3001.log 2>&1      # background
@@ -63,11 +63,11 @@ This recipe never touches it. Scratch files go to the session scratchpad (`$S`).
    `localhost:3001/api/*` as in the `user-token` skill (upload, conversation turn); the span tree via
    `agent-turn-check`'s `spans.py <traceId>`.
 4. Clean up: kill the :8001/:3001 processes (`lsof -nP -iTCP:8001 -iTCP:3001 -sTCP:LISTEN -t`), then
-   `docker rm -f grove-m24-kc` (without Docker: kill the `kc.sh` process).
+   `docker rm -f granary-m24-kc` (without Docker: kill the `kc.sh` process).
 
 ## Pitfalls
 
-- `authorize refused: 400` says nothing about why: `docker logs grove-m24-kc 2>&1 | grep WARN`. A document
+- `authorize refused: 400` says nothing about why: `docker logs granary-m24-kc 2>&1 | grep WARN`. A document
   Keycloak cannot parse shows as `UnrecognizedPropertyException` / "Client Metadata fetch failed" (pi.dev's
   does). With no policy for the `client_id`'s host, a browser shows "Client not found." `not trusted domain`
   lines from the other policies' conditions are normal.

@@ -1,5 +1,5 @@
-import type { components as Ai } from '@grove/contracts/ai-service';
-import type { components as Api } from '@grove/contracts/api';
+import type { components as Ai } from '@granary/contracts/ai-service';
+import type { components as Api } from '@granary/contracts/api';
 
 type Events = Ai['schemas'];
 export type ToolCall = { type: 'tool_call' } & Events['ToolCallEvent'];
